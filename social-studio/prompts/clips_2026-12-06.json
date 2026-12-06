@@ -1,0 +1,43 @@
+{
+  "note": "Concept visuals generated with AI. Not photographs of built projects.",
+  "date": "2026-12-06",
+  "images_9x16": {
+    "method": "Nano Banana 2 masked inpaint of the top/bottom strips only, then the pristine 4:5 original composited back over the centre with a 64px feathered seam. Shot 03 was centre-cropped; shots 11 and 12 were generated 9:16.",
+    "size": "2160x3840"
+  },
+  "clips": {
+    "model": "magi_2 (MAGI-2, Sand AI)",
+    "settings": "1080x1920, 5 s, 25 fps, audio off, start_image = the 9:16 still",
+    "ids": {
+      "01": "591b41f4-57d0-4f2e-b4a8-db6d760e3def",
+      "02": "2f81d758-ed53-4e25-8284-cb7bbc5e35f4",
+      "03": "e9455f2e-4601-4cfd-8dc1-42e3ecb60491",
+      "04": "117a2af4-2785-4cf9-a92f-e4bb682551e5",
+      "05": "ef42edb3-0b4d-4cdc-8fe5-dde8be874914",
+      "06": "2cad3165-a305-444f-a1ac-6483242a7940",
+      "07": "6d362b5e-25a3-4aff-ba26-50b870872362",
+      "08": "61507cd8-2a9f-41c4-b40d-6039b67d8509",
+      "09": "9ccfce70-47f8-4810-ae82-e883d23a95bd",
+      "10": "669dc684-ea0e-4453-bbb9-c793e33f0808",
+      "11": "95295df2-46f4-4ff7-8a3c-40cb2eb809c3",
+      "12": "09221af2-c065-46ba-94ea-8e04afbcb23d"
+    }
+  },
+  "reel": {
+    "bpm": 118,
+    "bar_seconds": 2.033898,
+    "cut": "hard cuts on the bar; hero shots 01 04 08 09 12 get two bars, the rest one bar",
+    "audio": "original royalty-free track from scripts/make_music.py, normalised to -14 LUFS",
+    "versions": [
+      "with music",
+      "no music (add a trending sound in the app)"
+    ],
+    "urls": {
+      "with_music": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KzHYuKmSzzt22y3TflWOwnm8Rk/75549012-9f1b-4033-a5bb-7d997a0387b7.mp4",
+      "no_music": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KzHYuKmSzzt22y3TflWOwnm8Rk/96c66a7d-054a-44ff-bb18-a0904c41bb7d.mp4"
+    },
+    "duration_seconds": 34.68,
+    "measured_loudness_LUFS": -13.6
+  },
+  "figma": "https://www.figma.com/design/EDv3coZ26H0L5QogP5QrDE"
+}
