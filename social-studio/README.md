@@ -11,6 +11,7 @@ social-studio/
 │   ├── PROMPTS_chatgpt.md          نفس البرومبتات جاهزة لـ ChatGPT
 │   ├── PROMPTS_midjourney.md       ... لـ Midjourney
 │   ├── PROMPTS_rerender.md         ... لـ Rerender AI (على موديل الـ 3D بتاعك)
+│   ├── PROMPTS_video.md            برومبت حركة لكل صورة (image-to-video)
 │   └── renders_2026-12-06.json     لينكات الـ 12 صورة اللي اتولدت النهارده
 ├── scripts/
 │   ├── fetch_renders.py            بينزّل الصور في input/
@@ -112,7 +113,15 @@ Claude بيشوف كل اللقطات اللي في المكتبة ويكتب ل
 | **Midjourney** | ستايل سينمائي، و `--style raw` بيقلل لمسة الـ AI | `PROMPTS_midjourney.md` |
 | **Figma** | ترتيب الكاروسيل واللوجو والتايبوجرافي فوق الصور الجاهزة | استخدم `_IG_feed_4x5.jpg` |
 
-## الريلز
+## فيديو بحركة حقيقية من الصور (Image-to-Video)
+ChatGPT مبقاش فيه توليد فيديو: OpenAI قفلت Sora (التطبيق في أبريل 2026 والـ API في سبتمبر 2026).
+فالكليبات بتتعمل على أداة فيديو تانية (Higgsfield، Veo، Kling، Runway)، وChatGPT يفضل للصور والكابشنز.
+
+[`prompts/PROMPTS_video.md`](prompts/PROMPTS_video.md) فيه لكل صورة لينكها وبرومبت حركة جاهز، وكل لقطة
+بحركة كاميرا غير التانية (push-in، نزول درون، tracking، rack focus، orbit، طلوع من تحت المية، crane، ...).
+ارفع الصورة كـ first frame، الصق البرومبت، 5 ثواني، 1080p.
+
+## الريلز (من الصور الثابتة، من غير أي كريديت)
 ```bash
 python3 scripts/make_reel.py                                   # 4K بالتراك بتاعنا
 python3 scripts/make_reel.py --res 1080x1920 --out output/reel_1080.mp4

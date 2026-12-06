@@ -36,6 +36,8 @@ class Shot(BaseModel):
     camera: str            # shot type + lens, e.g. "worm's-eye, 14mm"
     light: str             # time of day / light quality
     prompt: str            # the full image prompt (subject, materials, light, composition)
+    move: str              # camera move for the video version, e.g. "Crane up"
+    motion: str            # image-to-video prompt: that move plus the natural micro-motion in the scene
 
 
 class ShotList(BaseModel):
@@ -56,7 +58,12 @@ metal, fabric, planting), with natural imperfections where they would really be;
 
 Across the set, no two shots share the same camera position + light pairing, and no \
 shot repeats one already in the library you are given. Vary scale too: wide establishing \
-shots, mid shots, and close material details."""
+shots, mid shots, and close material details.
+
+Each shot also gets a motion prompt for turning the finished still into a 5-second \
+video: one camera move a real operator could do (name it in `move`), plus the small \
+natural motion that would really be there (water, leaves, fabric, flame, light). The \
+building and furniture never change shape. Vary the moves across the set as well."""
 
 
 def build_request(existing: list, count: int, categories: list, brief: str) -> str:
@@ -69,7 +76,7 @@ def build_request(existing: list, count: int, categories: list, brief: str) -> s
         f"{seen}\n\n"
         "Use 9:16 for shots meant to open a Reel, 4:5 for feed posts. Keep each prompt "
         "between 60 and 120 words and leave camera-body and grain wording out of it: the "
-        "library adds its own realism suffix."
+        "library adds its own realism suffix. Keep each motion prompt to 25-45 words."
     )
 
 
@@ -127,6 +134,8 @@ def main() -> None:
             "camera": s.camera,
             "light": s.light,
             "prompt": s.prompt,
+            "move": s.move,
+            "motion": s.motion,
             "source": "claude",
         }
         lib["shots"].append(shot)

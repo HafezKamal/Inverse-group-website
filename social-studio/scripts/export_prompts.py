@@ -5,6 +5,7 @@ Turns prompts/shots.json into ready-to-paste prompts for each tool:
   prompts/PROMPTS_chatgpt.md      ChatGPT / GPT Image (and Higgsfield GPT Image 2.6)
   prompts/PROMPTS_midjourney.md   Midjourney (with --ar / --style raw / --stylize)
   prompts/PROMPTS_rerender.md     Rerender AI (render on top of YOUR 3D model screenshot)
+  prompts/PROMPTS_video.md        image-to-video: one camera-move prompt per finished image
 
   python3 scripts/export_prompts.py
 """
@@ -55,7 +56,35 @@ def rerender():
     return "\n".join(out)
 
 
-for name, fn in [("chatgpt", chatgpt), ("midjourney", midjourney), ("rerender", rerender)]:
+def video():
+    """Image-to-video: one motion prompt per finished image, each a different camera move."""
+    vsuffix = lib.get("video_suffix", "")
+    urls = {}
+    for manifest in sorted(ROOT.glob("renders_*.json")):
+        for r in json.loads(manifest.read_text(encoding="utf-8"))["renders"]:
+            urls[r["id"]] = r["url"]
+    out = ["# برومبتات الفيديو (Image-to-Video)\n",
+           "كل صورة ليها حركة كاميرا مختلفة. الملف ده بيشتغل على أي أداة بتحوّل صورة لفيديو "
+           "(Higgsfield، Veo، Kling، Runway، وغيرهم).\n",
+           "**الخطوات لكل لقطة:**\n",
+           "1. افتح لينك الصورة ونزّلها (أو خدها من مكتبة Higgsfield بتاعتك).",
+           "2. في أداة الفيديو اختار **Image to Video** وارفع الصورة كـ **first frame / start image**.",
+           "3. الصق البرومبت اللي تحت الصورة زي ما هو.",
+           "4. الإعدادات: المدة **5 ثواني**، الجودة **1080p**، والصوت **مقفول** (الموسيقى بتتحط في المونتاج).",
+           "5. المقاس: الصور 9:16 اختار لها **9:16**. الصور 4:5 اختار لها **3:4** عشان التكوين يفضل زي ما هو "
+           "(لو اخترت 9:16 الأداة هتقص من الجناب).",
+           "6. نزّل الكليبات ورتّبها في CapCut أو Edits وحط الموسيقى.\n"]
+    for s in shots:
+        motion = s.get("motion", "Slow, smooth cinematic push-in. Only subtle natural motion.")
+        move = s.get("move", "Push-in")
+        out.append(f"## {s['id']} — {s['category']} — {move} (الصورة {s['aspect']})\n")
+        if s["id"] in urls:
+            out.append(f"[الصورة]({urls[s['id']]})\n")
+        out.append(f"```text\n{motion} {vsuffix}\n```\n")
+    return "\n".join(out)
+
+
+for name, fn in [("chatgpt", chatgpt), ("midjourney", midjourney), ("rerender", rerender), ("video", video)]:
     path = ROOT / f"PROMPTS_{name}.md"
     path.write_text(fn(), encoding="utf-8")
     print("wrote", path.relative_to(ROOT.parent))
