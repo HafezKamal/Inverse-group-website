@@ -1,0 +1,6 @@
+input/*
+output/*
+!input/.gitkeep
+!output/.gitkeep
+music/*.wav
+__pycache__/

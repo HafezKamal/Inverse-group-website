@@ -1,0 +1,6 @@
+pillow>=10
+numpy>=1.24
+tifffile>=2023.1   # 16-bit TIFF masters (without it a PNG master is written)
+anthropic>=2.17    # only for scripts/claude_prompt_generator.py
+# system: ffmpeg  (brew install ffmpeg / apt install ffmpeg / winget install ffmpeg)
+# optional: realesrgan-ncnn-vulkan on PATH for a true AI 4x upscale before 8K

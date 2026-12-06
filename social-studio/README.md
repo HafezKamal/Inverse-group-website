@@ -1,0 +1,127 @@
+# Inverse Group — Social Studio
+
+أداة بتجهز صور ومقاطع **Inverse Group** للسوشيال ميديا (أركيتكتشر، إنتيرير، لاندسكيب، سويمينج بول):
+برومبتات لقطات كل واحدة مختلفة عن التانية، ماستر **8K**، مقاسات جاهزة لكل منصة،
+فينيش يشيل لمسة الـ AI المصطنعة، وريلز **4K** بموسيقى.
+
+```
+social-studio/
+├── prompts/
+│   ├── shots.json                  مكتبة اللقطات (12 لقطة، والمكتبة بتكبر مع Claude)
+│   ├── PROMPTS_chatgpt.md          نفس البرومبتات جاهزة لـ ChatGPT
+│   ├── PROMPTS_midjourney.md       ... لـ Midjourney
+│   ├── PROMPTS_rerender.md         ... لـ Rerender AI (على موديل الـ 3D بتاعك)
+│   └── renders_2026-12-06.json     لينكات الـ 12 صورة اللي اتولدت النهارده
+├── scripts/
+│   ├── fetch_renders.py            بينزّل الصور في input/
+│   ├── enhance_8k.py               ماستر 8K + فينيش + مقاسات السوشيال
+│   ├── make_music.py               تراك موسيقى أصلي من غير حقوق
+│   ├── make_reel.py                ريل 9:16 بحركة كاميرا وترانزيشنز وموسيقى
+│   ├── claude_prompt_generator.py  Claude بيكتب لقطات جديدة مش متكررة
+│   └── export_prompts.py           بيحوّل shots.json لبرومبتات لكل أداة
+├── music/                          التراك + TRENDING.md (الأغاني الترند)
+└── run_all.sh                      كل الخطوات مرة واحدة
+```
+
+## التشغيل (على جهازك)
+
+محتاج Python 3.10+ و ffmpeg.
+
+```bash
+cd social-studio
+pip install -r requirements.txt
+./run_all.sh
+```
+
+الخطوات اللي بيعملها `run_all.sh`:
+1. بينزّل الـ 12 صورة (4K من Higgsfield) في `input/`
+2. بيعمل لكل صورة ماستر 8K وكل المقاسات في `output/`
+3. بيعمل التراك لو مش موجود
+4. بيطلّع ريلين: `output/inverse_reel_4k.mp4` (2160×3840) و `output/inverse_reel_1080.mp4`
+
+## اللي بيطلع لكل صورة
+
+| الملف | المقاس | لإيه |
+|---|---|---|
+| `_8K_master.tif` | 6144×7680 (4:5) أو 4320×7680 (9:16)، 16-bit | أرشيف، طباعة، الويبسايت |
+| `_8K.jpg` | نفس المقاس، كواليتي 100، 4:4:4 | مصدر الريلز والمونتاج |
+| `_IG_feed_4x5.jpg` | 1440×1800 | بوست إنستجرام، أعلى كواليتي بيقبلها |
+| `_IG_square.jpg` | 1440×1440 | كاروسيل مربع |
+| `_story_9x16.jpg` | 2160×3840 | ستوري، غلاف ريل، تيك توك |
+| `_linkedin_16x9.jpg` | 3840×2160 | لينكدإن، يوتيوب، الويبسايت |
+
+القص من النص. لو الموضوع المهم مش في النص: `--focus 0.3,0.5` (x,y من 0 لـ 1).
+
+### إزاي الـ 8K بيطلع من غير بيكسلز
+- **المصدر نفسه عالي الريزوليوشن**: الصور اتولدت بـ GPT Image 2.6 على أعلى كواليتي (max) وتير 4K
+  (2560×3200 و 2160×3840).
+- **التكبير على مراحل**: كل مرة ×1.5 بـ Lanczos مع sharpening خفيف. ده بيقلل الـ halos والبيكسلة
+  عن إنك تكبر مرة واحدة.
+- **تكبير بالـ AI بجد**: لو `realesrgan-ncnn-vulkan` متسطب
+  ([Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/releases))، السكريبت بيستخدمه لوحده يكبر ×4
+  الأول، وبعدها Lanczos بيوصل لـ 8K بالظبط. بنفس الطريقة ينفع تكبر بـ Topaz Gigapixel أو Magnific
+  قبل السكريبت.
+- **ملحوظة مهمة**: إنستجرام بيعرض لحد 1440px، والريلز 1080×1920. يعني الـ 8K **مش** هيظهر 8K على
+  الموبايل. فايدته إنه ماستر للطباعة والويبسايت، وإن الكاميرا في الريل تعمل زووم من غير ما الصورة تبوظ.
+
+### إزاي بيشيل لمسة الـ AI
+- **في البرومبت**: كاميرا وعدسة حقيقيين (Phase One، tilt-shift)، خامات بعيوبها الطبيعية (عروق الحجر،
+  تجاعيد القماش، صدا الكورتن)، ضوء واحد واضح، وممنوع: CGI، بلاستيك، HDR halos، تشبع زيادة، نصوص.
+- **في الفينيش** (`enhance_8k.py`):
+  - S-curve خفيف
+  - roll-off للهايلايتس، عشان الأبيض المحروق هو أول حاجة بتفضح الرندر
+  - دفا بسيط في الألوان
+  - **film grain** متركز في الميدتونز زي الفيلم الحقيقي، عشان الأسطح متبقاش ناعمة زي البلاستيك
+- كل ده بيتظبط من الفلاجز: `--grain 0.6 --contrast 0.06 --warmth 0.008 --sharpen 1.0`، و `0` بيقفل أي واحد.
+
+## اللقطات — كل شوت غير التاني
+
+| # | اللقطة | النوع | زاوية الكاميرا | الضوء |
+|---|---|---|---|---|
+| 01 | Hero الفيلا | Architecture | Low-angle، tilt-shift | Blue hour |
+| 02 | فيلا Palm Jumeirah | Architecture | درون من فوق 90° | الصبح بدري |
+| 03 | فينات الواجهة | Architecture / Detail | تيلي 200mm abstract | شمس الضهر |
+| 04 | ليفينج دابل هايت | Interior | Eye-level wide | Golden hour |
+| 05 | المطبخ | Interior | One-point symmetry | Overcast ناعم |
+| 06 | غرفة النوم | Interior | 85mm f/1.8، DOF ضحل | الشروق |
+| 07 | المجلس | Interior | Chiaroscuro | بالليل |
+| 08 | Infinity pool | Swimming Pool | على مستوى المية | الغروب |
+| 09 | البيسين | Swimming Pool | Over-under نص تحت المية | الضهر |
+| 10 | الكورتيارد | Landscape | Three-quarter | Golden hour |
+| 11 | ممر الجنينة | Landscape | Leading lines رأسي | بالليل |
+| 12 | السلم الحلزوني | Architecture | Worm's-eye رأسي | Skylight |
+
+### لقطات جديدة بـ Claude
+```bash
+pip install anthropic
+ant auth login            # أو: export ANTHROPIC_API_KEY=...
+python3 scripts/claude_prompt_generator.py --count 12
+python3 scripts/claude_prompt_generator.py --count 6 --categories "Swimming Pool,Landscape" \
+    --brief "Emirates Hills villa, Mediterranean-modern, olive and travertine"
+python3 scripts/export_prompts.py     # يحدّث ملفات ChatGPT / Midjourney / Rerender
+```
+Claude بيشوف كل اللقطات اللي في المكتبة ويكتب لقطات جديدة بزوايا وإضاءة مختلفة. الموديل
+`claude-opus-5-5`، والسكريبت بيرجع JSON متراجع على schema، وبيتضاف لـ `shots.json` على طول.
+
+### الأدوات وإمتى تستخدم كل واحدة
+| الأداة | إمتى | الملف |
+|---|---|---|
+| **Rerender AI** | عندك موديل 3D أو اسكتش لمشروع حقيقي وعايز تحافظ على التصميم بتاعك | `PROMPTS_rerender.md` |
+| **ChatGPT / GPT Image** | كونسبت وموود بوردز بسرعة، وتعديلات بالكلام | `PROMPTS_chatgpt.md` |
+| **Higgsfield (من Claude)** | GPT Image 2.6 بأعلى كواليتي 4K، وده اللي ولّد الـ 12 صورة | `shots.json` |
+| **Midjourney** | ستايل سينمائي، و `--style raw` بيقلل لمسة الـ AI | `PROMPTS_midjourney.md` |
+| **Figma** | ترتيب الكاروسيل واللوجو والتايبوجرافي فوق الصور الجاهزة | استخدم `_IG_feed_4x5.jpg` |
+
+## الريلز
+```bash
+python3 scripts/make_reel.py                                   # 4K بالتراك بتاعنا
+python3 scripts/make_reel.py --res 1080x1920 --out output/reel_1080.mp4
+python3 scripts/make_reel.py --music "" --out output/reel_nomusic.mp4   # تحط الصوت الترند من الأبلكيشن
+python3 scripts/make_reel.py --shot 2.5 --xfade 0.5            # مونتاج أسرع
+```
+- كل لقطة ليها حركة كاميرا مختلفة: push-in، pull-out، pan يمين، pan شمال، tilt، drift.
+- الصورة بتترندر ×2 قبل الحركة، فمفيش رعشة ولا shimmer.
+- الترانزيشنز بتتغير: fade، smoothleft، fadeblack، smoothup، dissolve، slideleft.
+- H.264 High، CRF 14 (visually lossless)، 30fps، صوت AAC 320k على -14 LUFS.
+
+الموسيقى والأغاني الترند: شوف [`music/TRENDING.md`](music/TRENDING.md).
