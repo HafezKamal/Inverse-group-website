@@ -182,8 +182,9 @@ ffprobe -v error -show_entries stream=r_frame_rate,nb_frames,color_space -of com
 2. بيطلّع ملفين بنفس الصورة بالظبط: `inverse_reel_2026-12-06_25p.mp4` بالمزيكا، و`inverse_reel_2026-12-06_25p_nomusic.mp4` من غير صوت (للصوت الترند من الأبلكيشن).
 3. اتأكد من اللي بيطبعه: **864 فريم = 34.560 ثانية، 17 بار**، والصوت النهائي **−14 LUFS (±0.5)** والـ true peak **−2 dBTP أو أقل**.
 4. الـ ffprobe لازم يقول `r_frame_rate=25/1`، `nb_frames=864`، `color_space=bt709`.
-5. ارفع الملفين (Higgsfield storage أو الدرايف)، وحط اللينكات في `prompts/clips_2026-12-06.json` تحت `reel.urls_25p`،
-   وانقل اللينكات القديمة لـ `reel.urls_30p_superseded`، وحدّث `duration_seconds` و`measured_loudness_LUFS`.
+5. ارفع الملفين (Higgsfield storage أو الدرايف)، وحط اللينكات الجديدة في `prompts/clips_2026-12-06.json` تحت `reel.urls`،
+   وانقل القديمة لـ `reel.urls_superseded`، وحدّث `frames` و`duration_seconds` و`measured_loudness_LUFS` و`true_peak_dBTP`.
+   (اتعمل ده يوم 8 ديسمبر 2026: اللينكات الجديدة موجودة في المانيفست.)
 6. `git add prompts/clips_2026-12-06.json && git commit -m "6 Dec reel re-exported at 25p" && git push`
 7. لما تنشر: شغّل زرار الـ AI label في كل منصة (شوف `CLAUDE.md` قسم 10).
 

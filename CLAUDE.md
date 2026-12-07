@@ -556,7 +556,7 @@ Not legal advice; based on sources checked on 7 Dec 2026 *(changes often)*.
 | 1 | The 9:16 outpaint step and the 8K + caption-band pipeline used on 6 Dec 2026 are **not committed**; the originals were lost with a temporary Higgsfield sandbox. The beat-cut reel is rebuilt as `make_reel_beats.py` (8 Dec 2026) | Rewrite and commit `extend_9x16.py`, `finalize_8k.py`, `caption.py` |
 | 2 | ~~README says Reels are 4K 2160 × 3840~~ | **Done 8 Dec 2026:** `make_reel.py` and README now default to 1080 × 1920; 4K is an archive copy |
 | 3 | `clips_2026-12-06.json` says −14 LUFS; measured −13.6 | Acceptable (±0.5 LU). `make_reel.py` now uses two-pass linear and prints the final measurement |
-| 4 | Clip Reel of 6 Dec 2026 encoded at 30 fps from 25 fps clips | Re-export with `make_reel_beats.py` (steps in `social-studio/README.md`); record the 25p URLs in `clips_2026-12-06.json` |
+| 4 | ~~Clip Reel of 6 Dec 2026 encoded at 30 fps~~: measured on 8 Dec 2026, it was already 25p (867 frames). Its real faults: every bar rounded to 51 frames, so cuts drifted up to 92 ms behind the beat; untagged colour; 96 kHz audio | **Done 8 Dec 2026:** re-exported with `make_reel_beats.py` (cuts within 18 ms, BT.709, 48 kHz, −13.9 LUFS / −5.3 dBTP); new URLs in `clips_2026-12-06.json` → `reel.urls`, old ones in `reel.urls_superseded` |
 | 5 | `enhance_8k.py` export sizes oversized (6.3) and `--warmth` default | Apply the corrected export presets, warmth 0 |
 | 6 | `shots.json` golden/brass/sunset prompts conflict with brand colour rules | Ask Hafez; then edit |
 | 7 | Nano Banana 2 deprecated (Oct 2026) | Use `nano_banana_2_1` for new work |
