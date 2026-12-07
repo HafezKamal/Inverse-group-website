@@ -70,11 +70,11 @@ def loudnorm_json(stderr):
     return json.loads(re.findall(r"\{[^{}]*\}", stderr)[-1])
 
 
-def master_audio(music, total, td):
+def master_audio(music, total, td, fade_in=1.0, fade_out=2.5):
     """trim + fades, then two-pass linear loudnorm to -14 LUFS / -2 dBTP at 48 kHz."""
     mix, norm = Path(td) / "mix.wav", Path(td) / "norm.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", music, "-t", f"{total:.3f}",
-         "-af", f"afade=t=in:d=1,afade=t=out:st={total - 2.5:.3f}:d=2.5",
+         "-af", f"afade=t=in:d={fade_in},afade=t=out:st={total - fade_out:.3f}:d={fade_out}",
          "-ar", "48000", "-c:a", "pcm_s24le", str(mix)])
     target = "loudnorm=I=-14:TP=-2:LRA=11"
     m = loudnorm_json(run(["ffmpeg", "-hide_banner", "-i", str(mix), "-af",

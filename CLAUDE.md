@@ -208,7 +208,7 @@ none. Revisit only if the website code lands here.
 |---|---|---|
 | Language | Python 3.10+ | `social-studio/requirements.txt` |
 | Imaging | Pillow ≥ 10, numpy ≥ 1.24, tifffile (16-bit TIFF masters) | |
-| Video / audio | ffmpeg (system) | `make_reel.py`, `make_music.py` |
+| Video / audio | ffmpeg (system) | `make_reel.py`, `make_reel_beats.py`, `make_music.py` |
 | AI upscale (optional) | `realesrgan-ncnn-vulkan` on PATH | last release 2022; still works |
 | Prompt generation | `anthropic` ≥ 2.17 (brings `pydantic`), model `claude-opus-5-5` | `scripts/claude_prompt_generator.py` |
 | Orchestration | `social-studio/run_all.sh` | no bundler, no build step |
@@ -230,7 +230,7 @@ social-studio/
 ├── output/       masters, exports, reels (git-ignored)
 ├── prompts/      shots.json + per-tool prompt files + dated manifests
 │   ├── renders_YYYY-MM-DD.json   id, Higgsfield job id, width, height, CDN url
-│   └── clips_YYYY-MM-DD.json     clip job ids, reel urls, loudness, Figma link
+│   └── clips_YYYY-MM-DD.json     clip job ids + urls, hero shots, reel urls, loudness, Figma link
 └── music/        inverse_luxe.m4a (original, royalty-free) + TRENDING.md
 ```
 
@@ -386,6 +386,7 @@ Inverse-group-website/
     │   ├── fetch_renders.py        manifest → input/
     │   ├── enhance_8k.py           8K master, "de-AI" finish, platform exports
     │   ├── make_reel.py            Ken-Burns reel from stills, crossfades, loudnorm
+    │   ├── make_reel_beats.py      beat-cut reel from MAGI-2 clips, 25p, cuts on the bar
     │   ├── make_music.py           original 118 BPM deep-house bed
     │   ├── claude_prompt_generator.py   new non-repeating shots via Claude API
     │   └── export_prompts.py       shots.json → ChatGPT / Midjourney / Rerender / video prompts
@@ -552,10 +553,10 @@ Not legal advice; based on sources checked on 7 Dec 2026 *(changes often)*.
 
 | # | Gap | Action |
 |---|---|---|
-| 1 | The 9:16 outpaint step, the beat-cut reel (118 BPM, 2-bar heroes) and the 8K + caption-band pipeline used on 6 Dec 2026 are **not committed**; the caption/8K scripts live only in a temporary Higgsfield sandbox | Commit them under `social-studio/scripts/` (`extend_9x16.py`, `make_reel_beats.py`, `finalize_8k.py`, `caption.py`) |
+| 1 | The 9:16 outpaint step and the 8K + caption-band pipeline used on 6 Dec 2026 are **not committed**; the originals were lost with a temporary Higgsfield sandbox. The beat-cut reel is rebuilt as `make_reel_beats.py` (8 Dec 2026) | Rewrite and commit `extend_9x16.py`, `finalize_8k.py`, `caption.py` |
 | 2 | ~~README says Reels are 4K 2160 × 3840~~ | **Done 8 Dec 2026:** `make_reel.py` and README now default to 1080 × 1920; 4K is an archive copy |
 | 3 | `clips_2026-12-06.json` says −14 LUFS; measured −13.6 | Acceptable (±0.5 LU). `make_reel.py` now uses two-pass linear and prints the final measurement |
-| 4 | Clip Reel of 6 Dec 2026 encoded at 30 fps from 25 fps clips | `make_reel.py` (stills) is 25p since 8 Dec 2026; the clip Reel still needs a 25p re-export with the uncommitted beat-cut script (row 1) |
+| 4 | Clip Reel of 6 Dec 2026 encoded at 30 fps from 25 fps clips | Re-export with `make_reel_beats.py` (steps in `social-studio/README.md`); record the 25p URLs in `clips_2026-12-06.json` |
 | 5 | `enhance_8k.py` export sizes oversized (6.3) and `--warmth` default | Apply the corrected export presets, warmth 0 |
 | 6 | `shots.json` golden/brass/sunset prompts conflict with brand colour rules | Ask Hafez; then edit |
 | 7 | Nano Banana 2 deprecated (Oct 2026) | Use `nano_banana_2_1` for new work |

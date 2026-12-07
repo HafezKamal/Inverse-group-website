@@ -22,6 +22,7 @@ social-studio/
 │   ├── enhance_8k.py               ماستر 8K + فينيش + مقاسات السوشيال
 │   ├── make_music.py               تراك موسيقى أصلي من غير حقوق
 │   ├── make_reel.py                ريل 9:16 بحركة كاميرا وترانزيشنز وموسيقى
+│   ├── make_reel_beats.py          ريل من كليبات الفيديو مقطوع على البيت، 25fps
 │   ├── claude_prompt_generator.py  Claude بيكتب لقطات جديدة مش متكررة
 │   └── export_prompts.py           بيحوّل shots.json لبرومبتات لكل أداة
 ├── music/                          التراك + TRENDING.md (الأغاني الترند)
@@ -162,5 +163,28 @@ python3 scripts/make_reel.py --shot 2.5 --xfade 0.5            # مونتاج أ
 - الترانزيشنز بتتغير: fade، smoothleft، fadeblack، smoothup، dissolve، slideleft، وكل لقطة وكل ترانزيشن عدد فريمات صحيح.
 - فيديو: H.264 High، CRF 17 بسقف 20 Mbps (إنستجرام بيرفض أو بيضغط أي حاجة فوق 25)، 25fps ثابت، BT.709 (الألوان مبتصفرّش ولا الأخضر بيغمق)، keyframe كل ثانيتين.
 - صوت: loudnorm على مرحلتين (linear) لـ -14 LUFS وtrue peak -2 dBTP، AAC 320k 48kHz، والسكريبت بيطبع القياس النهائي للملف.
+
+## ريل الكليبات على البيت (Beat-cut)، وإعادة تصدير ريل 6 ديسمبر على 25fps
+`make_reel_beats.py` بياخد كليبات MAGI-2 (1080×1920، 25fps) ويقطع على الـ bar بتاع المزيكا (118 BPM):
+لقطات الهيرو بارين، والباقي بار واحد. الفريم ريت بيفضل 25 زي الكليبات، فمفيش فريم بيتكرر ولا حركة بتقطّع.
+أماكن القطع بتتحسب من أول الريل وتتقرّب لأقرب فريم، فأقصى بُعد عن البيت نص فريم (20ms).
+
+خطوات إعادة تصدير ريل 6 ديسمبر بالظبط:
+```bash
+cd social-studio
+git pull                                     # برانش claude/social-media-design-8k-qr159l
+python3 scripts/make_reel_beats.py --manifest prompts/clips_2026-12-06.json \
+    --music music/inverse_luxe.m4a --out output/inverse_reel_2026-12-06_25p.mp4
+ffprobe -v error -show_entries stream=r_frame_rate,nb_frames,color_space -of compact \
+    output/inverse_reel_2026-12-06_25p.mp4
+```
+1. السكريبت بينزّل الـ 12 كليب من اللينكات اللي في المانيفست على `input/clips_2026-12-06/` (محتاج نت، ومش بينزّل تاني لو موجودين).
+2. بيطلّع ملفين بنفس الصورة بالظبط: `inverse_reel_2026-12-06_25p.mp4` بالمزيكا، و`inverse_reel_2026-12-06_25p_nomusic.mp4` من غير صوت (للصوت الترند من الأبلكيشن).
+3. اتأكد من اللي بيطبعه: **864 فريم = 34.560 ثانية، 17 بار**، والصوت النهائي **−14 LUFS (±0.5)** والـ true peak **−2 dBTP أو أقل**.
+4. الـ ffprobe لازم يقول `r_frame_rate=25/1`، `nb_frames=864`، `color_space=bt709`.
+5. ارفع الملفين (Higgsfield storage أو الدرايف)، وحط اللينكات في `prompts/clips_2026-12-06.json` تحت `reel.urls_25p`،
+   وانقل اللينكات القديمة لـ `reel.urls_30p_superseded`، وحدّث `duration_seconds` و`measured_loudness_LUFS`.
+6. `git add prompts/clips_2026-12-06.json && git commit -m "6 Dec reel re-exported at 25p" && git push`
+7. لما تنشر: شغّل زرار الـ AI label في كل منصة (شوف `CLAUDE.md` قسم 10).
 
 الموسيقى والأغاني الترند: شوف [`music/TRENDING.md`](music/TRENDING.md).
