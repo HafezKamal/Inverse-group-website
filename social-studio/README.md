@@ -42,7 +42,7 @@ pip install -r requirements.txt
 1. بينزّل الـ 12 صورة (4K من Higgsfield) في `input/`
 2. بيعمل لكل صورة ماستر 8K وكل المقاسات في `output/`
 3. بيعمل التراك لو مش موجود
-4. بيطلّع ريلين: `output/inverse_reel_4k.mp4` (2160×3840) و `output/inverse_reel_1080.mp4`
+4. بيطلّع ريلين: `output/inverse_reel_1080.mp4` (1080×1920، ده اللي بيترفع) و `output/inverse_reel_4k_archive.mp4` (2160×3840 للأرشيف بس)
 
 ## اللي بيطلع لكل صورة
 
@@ -150,14 +150,17 @@ ChatGPT مبقاش فيه توليد فيديو: OpenAI قفلت Sora (التط�
 
 ## الريلز (من الصور الثابتة، من غير أي كريديت)
 ```bash
-python3 scripts/make_reel.py                                   # 4K بالتراك بتاعنا
-python3 scripts/make_reel.py --res 1080x1920 --out output/reel_1080.mp4
+python3 scripts/make_reel.py                                   # 1080×1920، 25fps، بالتراك بتاعنا (ده اللي بيترفع)
+python3 scripts/make_reel.py --res 2160x3840 --out output/reel_4k_archive.mp4   # نسخة أرشيف بس
 python3 scripts/make_reel.py --music "" --out output/reel_nomusic.mp4   # تحط الصوت الترند من الأبلكيشن
 python3 scripts/make_reel.py --shot 2.5 --xfade 0.5            # مونتاج أسرع
 ```
-- كل لقطة ليها حركة كاميرا مختلفة: push-in، pull-out، pan يمين، pan شمال، tilt، drift.
-- الصورة بتترندر ×2 قبل الحركة، فمفيش رعشة ولا shimmer.
-- الترانزيشنز بتتغير: fade، smoothleft، fadeblack، smoothup، dissolve، slideleft.
-- H.264 High، CRF 14 (visually lossless)، 30fps، صوت AAC 320k على -14 LUFS.
+- كل لقطة ليها حركة كاميرا مختلفة: push-in، pull-out، pan يمين، pan شمال، tilt، drift، بسرعة ثابتة وبداية ونهاية ناعمين.
+- الصورة بتترندر ×2 وبتتحرك بدقة أقل من البيكسل (perspective cubic) وبعدين بتصغر بـ Lanczos، فمفيش رعشة ولا shimmer.
+  الـ zoompan القديم كان بيقفز بيكسل كامل كل فريم (رعشة 0.3 بيكسل)؛ دلوقتي 0.02 بيكسل.
+- الكليبات الوسيطة lossless، فالصورة بتتضغط مرة واحدة بس.
+- الترانزيشنز بتتغير: fade، smoothleft، fadeblack، smoothup، dissolve، slideleft، وكل لقطة وكل ترانزيشن عدد فريمات صحيح.
+- فيديو: H.264 High، CRF 17 بسقف 20 Mbps (إنستجرام بيرفض أو بيضغط أي حاجة فوق 25)، 25fps ثابت، BT.709 (الألوان مبتصفرّش ولا الأخضر بيغمق)، keyframe كل ثانيتين.
+- صوت: loudnorm على مرحلتين (linear) لـ -14 LUFS وtrue peak -2 dBTP، AAC 320k 48kHz، والسكريبت بيطبع القياس النهائي للملف.
 
 الموسيقى والأغاني الترند: شوف [`music/TRENDING.md`](music/TRENDING.md).

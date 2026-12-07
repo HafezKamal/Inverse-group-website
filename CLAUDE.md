@@ -346,7 +346,10 @@ SOCIAL = {
 |---|---|
 | Frame rate | MAGI-2 clips are **25 fps** → master the Reel at **25p**. A 30p timeline duplicates 1 frame in 6 and judders on camera moves. |
 | Clip audio | MAGI-2 generates sound by default: request clips with audio off (or strip it) before laying the music bed, and normalise the final mix, not the music stem |
-| Codec | H.264 High, yuv420p, BT.709 SDR, `+faststart` |
+| Codec | H.264 High, yuv420p, BT.709 SDR, `+faststart`, constant frame rate (`-fps_mode cfr`), keyframe every 2 s (`-g 50` at 25p) |
+| Colour matrix | Convert RGB → YUV with `scale=…:out_color_matrix=bt709:out_range=tv` **and** tag the file BT.709. ffmpeg's default is BT.601 and untagged; phones then show greens darker, pool turquoise off by up to 13 levels and terracotta pushed toward orange |
+| Still-image motion | Sub-pixel `perspective` (cubic) on a 2× frame, then Lanczos down. Never `zoompan`: it snaps to whole pixels and jitters (0.3 px vs 0.02 px measured 8 Dec 2026) |
+| Intermediates | Lossless (`libx264 -qp 0`) so the picture is compressed once; shot and crossfade lengths in whole frames |
 | Rate control | CRF 16–18 **with a cap**: `-maxrate 20M -bufsize 40M` (Meta Reels ≤ 25 Mbps, LinkedIn ≤ 30 Mbps) |
 | Upload size | 1080 × 1920 everywhere; keep 2160 × 3840 only as an archive (Meta's API rejects width > 1920) |
 | Loudness | −14 LUFS integrated, **true peak −2 dBTP**, measured on the **final mix** |
@@ -550,9 +553,9 @@ Not legal advice; based on sources checked on 7 Dec 2026 *(changes often)*.
 | # | Gap | Action |
 |---|---|---|
 | 1 | The 9:16 outpaint step, the beat-cut reel (118 BPM, 2-bar heroes) and the 8K + caption-band pipeline used on 6 Dec 2026 are **not committed**; the caption/8K scripts live only in a temporary Higgsfield sandbox | Commit them under `social-studio/scripts/` (`extend_9x16.py`, `make_reel_beats.py`, `finalize_8k.py`, `caption.py`) |
-| 2 | README says Reels are 4K 2160 × 3840; the delivered Reel is 1080 × 1920 from 1080p clips | Update README |
-| 3 | `clips_2026-12-06.json` says −14 LUFS; measured −13.6 | Acceptable (±0.5 LU); switch to two-pass linear |
-| 4 | Reel encoded at 30 fps from 25 fps clips | Re-export at 25p |
+| 2 | ~~README says Reels are 4K 2160 × 3840~~ | **Done 8 Dec 2026:** `make_reel.py` and README now default to 1080 × 1920; 4K is an archive copy |
+| 3 | `clips_2026-12-06.json` says −14 LUFS; measured −13.6 | Acceptable (±0.5 LU). `make_reel.py` now uses two-pass linear and prints the final measurement |
+| 4 | Clip Reel of 6 Dec 2026 encoded at 30 fps from 25 fps clips | `make_reel.py` (stills) is 25p since 8 Dec 2026; the clip Reel still needs a 25p re-export with the uncommitted beat-cut script (row 1) |
 | 5 | `enhance_8k.py` export sizes oversized (6.3) and `--warmth` default | Apply the corrected export presets, warmth 0 |
 | 6 | `shots.json` golden/brass/sunset prompts conflict with brand colour rules | Ask Hafez; then edit |
 | 7 | Nano Banana 2 deprecated (Oct 2026) | Use `nano_banana_2_1` for new work |
