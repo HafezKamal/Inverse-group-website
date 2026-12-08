@@ -642,6 +642,7 @@ approved one brand system for the website and social work; 13.3 records the deci
 | Stack | Four files, no framework, no build step: `index.html`, `style.css`, `script.js`, `README.md`, plus `img/` (WebP 800/1600), `vid/` (H.264 MP4 + WebP poster), `assets/` (logos 96/192/512, never edited) |
 | Target repo | `HafezKamal/Inverse-Group-Website`: GitHub names are case-insensitive, so this is **this repository**. **Decided 8 Dec 2026:** the website lives here. Proposed layout: a separate branch `site` with the four files at its root and GitHub Pages serving that branch, so `social-studio/` stays out of the published site. Nothing is pushed yet; the push, Pages and the domain each still need a separate yes. The repo is public. |
 | Live site | `inversegroup.ae` untouched; `noindex` stays until launch |
+| WhatsApp | +971 54 232 5640 (decided 8 Dec 2026); v5 still shows 5637 until v6 |
 
 ### 13.2 Website tokens (from v5 `style.css`)
 
@@ -679,6 +680,7 @@ icon only; every string in English and Arabic; logos used unmodified.
 | 7 | Bronze is a UI colour only | 1.1, 6.2 |
 | 8 | Jumeirah Clinic photos and clips may go on the site as "Completed project" after the client's written consent | 10 (item 7) |
 | 9 | The website lives in this repo; the push, Pages and the domain still need a separate yes | 13.1 |
+| 10 | The WhatsApp number is +971 54 232 5640 for the website and quotations | 13.1 |
 
-**Still open:** the WhatsApp number. Quotations use +971 54 232 5640 and the v5 site uses
-+971 54 232 5637; Hafez picks one for both.
+**WhatsApp (decided 8 Dec 2026):** +971 54 232 5640 for the website and quotations. The v5 site
+still shows +971 54 232 5637; v6 must switch every link and the prefilled WhatsApp message to 5640.
