@@ -9,7 +9,8 @@ sources are in the research report delivered with this file ("مواصفات ا�
 
 ## ملخص سريع (لحافظ)
 
-- الريبو ده **مفيهوش كود واجهة**: هو أدوات Python للصور والفيديو. الـ design system الحقيقي (الألوان والخطوط والكروت) موجود في **Figma**، والملف ده بيربط الاتنين.
+- الريبو ده **مفيهوش كود واجهة**: هو أدوات Python للصور والفيديو. الألوان والخطوط ومكوّنات الموقع في الـ **Design System على Claude** (السطر اللي بعده)، وكروت البوردات والسوشيال في **Figma**، والملف ده بيربط الكل.
+- **الـ Design System** (الألوان فاتح وغامق، الخطوط، المسافات، 12 مكوّن بمعاينات عربي وإنجليزي، اللوجو والخامات والأيقونات) على Claude: https://claude.ai/artifact/2w1xZquAMqmaHGhVjy9yAq . اقرأ الـ README بتاعه قبل أي تصميم.
 - **ألوان البراند** (من الموقع، اعتمدها حافظ 8 ديسمبر 2026): خلفية عاجي `#F5F1EA`، نص `#24211E`، نص ثانوي `#5D5952`، ترافرتين `#E7DDCC`، وبرونز `#9C7A4D` للخطوط الرفيعة بس. **الخطوط**: Cairo وTajawal للعربي في كل حاجة، وPlus Jakarta Sans للعناوين وInter للنصوص الإنجليزي في الشغل الجديد.
 - **ممنوع** الأصفر والدهبي اللي شكله AI في الإضاءة والخامات: الإضاءة النهارية محايدة (5500K). **اللوجو الرسمي الدهبي على أسود** بيتحط زي ما هو من الملف الأصلي، والـ AI ممنوع يرسمه.
 - **من 2 ديسمبر 2026** إنستجرام وفيسبوك بيلزموا بزرار "AI info" على **الصور** الواقعية المعمولة بالـ AI كمان، مش الفيديو بس. كلمة *Concept* على الصورة متكفيش لوحدها.
@@ -28,7 +29,8 @@ sources are in the research report delivered with this file ("مواصفات ا�
 | Working branch | `claude/social-media-design-8k-qr159l` (also the default branch) |
 | Contents | `social-studio/`: a Python pipeline that turns AI renders into 8K masters, platform exports and Reels, plus a prompt library |
 | UI code | None. No React/Vue, no CSS, no bundler, no Storybook |
-| Design system source of truth | Brand tokens: the website's `style.css` palette and type (decided 8 Dec 2026, section 1). Figma (two files, section 8) holds the components |
+| Design system source of truth | Brand tokens: the website's `style.css` palette and type (decided 8 Dec 2026, section 1). Figma (two files, section 8) holds the board and social components; the Claude Design System (next row) holds every token and the website components in one place |
+| Design System (Claude) | https://claude.ai/artifact/2w1xZquAMqmaHGhVjy9yAq (private to Hafez until he shares it). Light and dark colour tokens, 22 type styles (English, Arabic, boards), spacing, radius, shadows, 12 components with live English/Arabic previews, the official logos, finish swatches, icons and sample renders. Built 8 Dec 2026 from the v5 `style.css` / `script.js` and the decisions in 13.3. Read its `README.md` before designing; when a rule here changes, update it there too |
 | Brand | Inverse Group, Dubai Design & Build. Website `www.inversegroup.ae` |
 
 All visuals produced here are **AI concept visuals, not photographs of built projects**
