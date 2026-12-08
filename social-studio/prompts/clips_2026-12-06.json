@@ -69,5 +69,12 @@
     },
     "superseded_note": "6 Dec 2026 export: already 25 fps (867 frames, 34.68 s) but every bar was rounded to 51 frames, so cuts drifted up to 92 ms behind the beat; colour untagged; audio 96 kHz; -13.6 LUFS, -4.2 dBTP"
   },
-  "figma": "https://www.figma.com/design/EDv3coZ26H0L5QogP5QrDE"
+  "figma": "https://www.figma.com/design/EDv3coZ26H0L5QogP5QrDE",
+  "bundle": {
+    "note": "One zip with the 12 clips and both reel versions (added 8 Dec 2026)",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KzHYuKmSzzt22y3TflWOwnm8Rk/58d0d733-1e46-4a4d-ab31-b1280eba854c.zip",
+    "bytes": 209952458,
+    "files": 14,
+    "drive_folder": "https://drive.google.com/drive/folders/1oax4OfCuml_XK4BxXt8ePuEcP55TTszs"
+  }
 }
