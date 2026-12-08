@@ -78,7 +78,7 @@ pip install -r requirements.txt
   - roll-off للهايلايتس، عشان الأبيض المحروق هو أول حاجة بتفضح الرندر
   - دفا بسيط في الألوان
   - **film grain** متركز في الميدتونز زي الفيلم الحقيقي، عشان الأسطح متبقاش ناعمة زي البلاستيك
-- كل ده بيتظبط من الفلاجز: `--grain 0.6 --contrast 0.06 --warmth 0.008 --sharpen 1.0`، و `0` بيقفل أي واحد.
+- كل ده بيتظبط من الفلاجز: `--grain 0.6 --contrast 0.06 --warmth 0 --sharpen 1.0` (الـ warmth بقى 0 افتراضي عشان مفيش أي اصفرار)، و `0` بيقفل أي واحد.
 
 ## اللقطات — كل شوت غير التاني
 
@@ -87,13 +87,13 @@ pip install -r requirements.txt
 | 01 | Hero الفيلا | Architecture | Low-angle، tilt-shift | Blue hour |
 | 02 | فيلا Palm Jumeirah | Architecture | درون من فوق 90° | الصبح بدري |
 | 03 | فينات الواجهة | Architecture / Detail | تيلي 200mm abstract | شمس الضهر |
-| 04 | ليفينج دابل هايت | Interior | Eye-level wide | Golden hour |
+| 04 | ليفينج دابل هايت | Interior | Eye-level wide | نور العصر محايد (5500K) |
 | 05 | المطبخ | Interior | One-point symmetry | Overcast ناعم |
 | 06 | غرفة النوم | Interior | 85mm f/1.8، DOF ضحل | الشروق |
 | 07 | المجلس | Interior | Chiaroscuro | بالليل |
-| 08 | Infinity pool | Swimming Pool | على مستوى المية | الغروب |
+| 08 | Infinity pool | Swimming Pool | على مستوى المية | Blue hour (سوشيال بس) |
 | 09 | البيسين | Swimming Pool | Over-under نص تحت المية | الضهر |
-| 10 | الكورتيارد | Landscape | Three-quarter | Golden hour |
+| 10 | الكورتيارد | Landscape | Three-quarter | نور العصر محايد (5500K) |
 | 11 | ممر الجنينة | Landscape | Leading lines رأسي | بالليل |
 | 12 | السلم الحلزوني | Architecture | Worm's-eye رأسي | Skylight |
 

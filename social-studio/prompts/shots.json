@@ -1,13 +1,13 @@
 {
   "brand": "Inverse Group — Dubai Design & Build",
-  "realism_suffix": "Shot on Phase One IQ4 150MP with Rodenstock HR Digaron 32mm tilt-shift lens, f/8, ISO 50, perfectly corrected vertical lines, true-to-life physically based materials with natural micro-imperfections (subtle stone veining, fine wood grain, slight fabric creases, faint water ripples, realistic dust-free glass reflections), natural light falloff and soft contact shadows, accurate color, subtle real film grain, editorial architecture photography for Architectural Digest and Dezeen. No CGI look, no plastic surfaces, no oversaturation, no HDR halos, no over-smoothing, no text, no watermark, no people's faces.",
+  "realism_suffix": "Shot on Phase One IQ4 150MP with Rodenstock HR Digaron 32mm tilt-shift lens, f/8, ISO 50, perfectly corrected vertical lines, true-to-life physically based materials with natural micro-imperfections (subtle stone veining, fine wood grain, slight fabric creases, faint water ripples, realistic dust-free glass reflections), natural light falloff and soft contact shadows, accurate color, neutral white balance with no yellow or golden cast, no gold, brass or bronze materials, subtle real film grain, editorial architecture photography for Architectural Digest and Dezeen. No CGI look, no plastic surfaces, no oversaturation, no HDR halos, no over-smoothing, no text, no logos, no lettering, no watermark, no people's faces.",
   "video_suffix": "One continuous 5-second shot filmed on a real camera rig. The move is small and slow at one constant speed, easing in gently at the start and settling at the end: no speed ramps, no sudden zoom, no shake, no whip, no change of direction. Level horizon, verticals stay vertical, 24 fps with natural motion blur. The architecture, furniture and materials stay rigid and exactly as in the image: no warping, no morphing, no new objects, no people, no text. Only natural micro-motion from air, water and light.",
   "shots": [
     {
       "id": "01-arch-hero-dusk",
       "category": "Architecture",
       "aspect": "4:5",
-      "prompt": "Low-angle hero shot of a contemporary three-storey luxury villa in Dubai Hills at blue hour, cantilevered travertine volumes with deep bronze-framed glazing, warm 2700K interior light glowing through floor-to-ceiling windows, sculpted date palms uplit, polished concrete driveway reflecting the facade, clear indigo sky with the faint Dubai skyline far behind.",
+      "prompt": "Low-angle hero shot of a contemporary three-storey luxury villa in Dubai Hills at blue hour, cantilevered travertine volumes with slim black-framed glazing, neutral warm-white 3000K interior light glowing through floor-to-ceiling windows, sculpted date palms uplit, polished concrete driveway reflecting the facade, clear indigo sky with a faint distant city skyline far behind, no recognisable landmarks.",
       "move": "Slider push-in",
       "motion": "Camera on a low motorised slider moves forward about half a metre toward the villa entrance, a few centimetres above the driveway. Palm fronds sway slightly in a light breeze, the reflection on the polished concrete shimmers, interior lights stay steady."
     },
@@ -31,7 +31,7 @@
       "id": "04-int-living-golden",
       "category": "Interior",
       "aspect": "4:5",
-      "prompt": "Eye-level wide interior of a double-height quiet-luxury living room, Calacatta Viola marble feature wall, boucle curved sofa, walnut slatted ceiling, linear fireplace, late-afternoon golden sunlight raking through sheer linen curtains creating long soft light beams, warm neutral palette of ivory, taupe and cognac.",
+      "prompt": "Eye-level wide interior of a double-height quiet-luxury living room, Calacatta Viola marble feature wall, boucle curved sofa, walnut slatted ceiling, linear fireplace, late-afternoon neutral daylight (5500K) raking through sheer linen curtains creating long soft light beams, quiet palette of ivory, travertine and walnut.",
       "move": "Dolly forward",
       "motion": "Camera on a dolly rolls forward about half a metre into the room at eye level, perfectly level. Sheer curtains breathe gently, dust motes drift through the sunbeams, the fireplace flame flickers softly."
     },
@@ -39,7 +39,7 @@
       "id": "05-int-kitchen-symmetry",
       "category": "Interior",
       "aspect": "4:5",
-      "prompt": "One-point perspective perfectly symmetrical shot of a bespoke kitchen: monolithic travertine island, fluted smoked-oak cabinetry, brushed brass details, pendant lights in hand-blown glass, soft overcast window light from the end wall, calm editorial styling with a ceramic bowl of lemons.",
+      "prompt": "One-point perspective perfectly symmetrical shot of a bespoke kitchen: monolithic travertine island, fluted smoked-oak cabinetry, brushed stainless-steel details, pendant lights in hand-blown glass, soft overcast window light from the end wall, calm editorial styling with a ceramic bowl of lemons.",
       "move": "Centred pull-back",
       "motion": "Camera on a dolly pulls straight back about forty centimetres, perfectly centred so the one-point symmetry stays locked. Soft daylight shifts very slightly on the stone; the pendant lights hang perfectly still."
     },
@@ -47,7 +47,7 @@
       "id": "06-int-bedroom-macro",
       "category": "Interior",
       "aspect": "4:5",
-      "prompt": "Shallow depth-of-field detail shot in a master bedroom: textured linen bedding and a leather headboard in the foreground sharp, blurred floor-to-ceiling window with sunrise over the desert behind, warm morning haze, intimate lifestyle mood, 85mm f/1.8 look.",
+      "prompt": "Shallow depth-of-field detail shot in a master bedroom: textured linen bedding and a leather headboard in the foreground sharp, blurred floor-to-ceiling window with sunrise over the desert behind, soft clear morning light, intimate lifestyle mood, 85mm f/1.8 look.",
       "move": "Slider with parallax",
       "motion": "Camera on a slider drifts about fifteen centimetres to the right at bed height, so the foreground linen slides gently against the window beyond. Focus stays where it is. The curtain moves very slightly in the morning air."
     },
@@ -55,7 +55,7 @@
       "id": "07-int-majlis-night",
       "category": "Interior",
       "aspect": "4:5",
-      "prompt": "Moody evening shot of a modern Arabic majlis: low sculpted seating in deep olive velvet, mashrabiya-inspired timber screen casting intricate light patterns on a limewash wall, brass lanterns, warm pools of light against dark corners, cinematic chiaroscuro.",
+      "prompt": "Moody evening shot of a modern Arabic majlis: low sculpted seating in deep olive velvet, mashrabiya-inspired timber screen casting intricate light patterns on a limewash wall, blackened-steel lanterns, soft neutral warm-white (3000K) pools of light against dark corners, cinematic chiaroscuro.",
       "move": "Small arc",
       "motion": "Camera on a gimbal travels a small arc of about ten degrees to the left around the seating at sitting height, keeping the seating centred. Lantern light flickers softly and the screen shadow pattern stays crisp on the wall."
     },
@@ -63,7 +63,7 @@
       "id": "08-pool-infinity-sunset",
       "category": "Swimming Pool",
       "aspect": "4:5",
-      "prompt": "Water-level shot from the edge of a black-mosaic infinity pool looking toward the Arabian Gulf at sunset, perfectly still water mirroring the orange-magenta sky, sun loungers in natural teak, travertine deck, a single frangipani tree in silhouette.",
+      "prompt": "Water-level shot from the edge of a black-mosaic infinity pool looking toward the Arabian Gulf at blue hour just after sunset, perfectly still water mirroring the deep natural blue sky, sun loungers in natural teak, travertine deck, a single frangipani tree in silhouette.",
       "move": "Glide over water",
       "motion": "Camera on a gimbal glides forward about half a metre just above the water surface toward the horizon, perfectly level. Gentle ripples spread across the reflection and the frangipani leaves move slightly."
     },
@@ -79,7 +79,7 @@
       "id": "10-land-courtyard",
       "category": "Landscape",
       "aspect": "4:5",
-      "prompt": "Three-quarter view of a desert-modern landscaped courtyard: sculptural olive tree in a corten steel planter, ornamental grasses moving slightly, raked gravel and large-format stone stepping pads, a still reflecting pool with a water blade, soft warm side light at golden hour.",
+      "prompt": "Three-quarter view of a desert-modern landscaped courtyard: sculptural olive tree in a corten steel planter, ornamental grasses moving slightly, raked gravel and large-format stone stepping pads, a still reflecting pool with a water blade, soft neutral side light in the late afternoon (5500K).",
       "move": "Jib rise",
       "motion": "Camera on a small jib rises about forty centimetres straight up from knee height, staying level. Olive leaves and grasses sway gently, the water blade flows steadily, the long shadows hold."
     },
@@ -87,7 +87,7 @@
       "id": "11-land-garden-path-night",
       "category": "Landscape",
       "aspect": "9:16",
-      "prompt": "Vertical night shot along a garden pathway leading to a villa entrance: warm in-ground uplights grazing tall palm trunks, linear step lights, lush tropical planting with Monstera and Strelitzia, dark navy sky with first stars, leading-lines composition drawing the eye to a glowing pivot door.",
+      "prompt": "Vertical night shot along a garden pathway leading to a villa entrance: neutral warm-white (3000K) in-ground uplights grazing tall palm trunks, linear step lights, lush tropical planting with Monstera and Strelitzia, dark navy sky with first stars, leading-lines composition drawing the eye to a glowing pivot door.",
       "move": "Gimbal walk",
       "motion": "Camera on a gimbal moves forward about one metre along the path toward the glowing door at eye level, smooth and level with no footstep bounce. Leaves move slightly in the breeze, the uplights stay steady."
     },
@@ -95,7 +95,7 @@
       "id": "12-arch-vertical-stair",
       "category": "Architecture",
       "aspect": "9:16",
-      "prompt": "Vertical looking-up shot of a sculptural floating spiral staircase in a white plaster atrium, curved handrail in bronze, circular skylight at the top flooding soft daylight downward, gentle gradient shadows across the curves, gallery-like minimal mood.",
+      "prompt": "Vertical looking-up shot of a sculptural floating spiral staircase in a white plaster atrium, curved handrail in brushed stainless steel, circular skylight at the top flooding soft daylight downward, gentle gradient shadows across the curves, gallery-like minimal mood.",
       "move": "Rotate looking up",
       "motion": "Camera on a tripod head looks straight up and rotates about fifteen degrees around its own axis, following the curve of the staircase. Daylight from the skylight stays soft and constant."
     }

@@ -25,7 +25,7 @@ SHORT = ("editorial architectural photograph, true-to-life materials with natura
 def chatgpt():
     out = ["# ChatGPT / GPT Image prompts\n",
            "Paste one block per message. Ask for the aspect ratio in words; ask for edits in the same chat "
-           "(\"warmer light\", \"lower camera\") instead of starting over.\n"]
+           "(\"softer light\", \"lower camera\") instead of starting over.\n"]
     for s in shots:
         out.append(f"## {s['id']} — {s['category']} ({s['aspect']})\n\n```text\n"
                    f"Create a photorealistic {s['aspect']} image. {s['prompt']} {suffix}\n```\n")

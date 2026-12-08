@@ -8,7 +8,7 @@ For every image in --input it:
      than one big jump). If `realesrgan-ncnn-vulkan` is on PATH it is used
      first for a real AI 4x upscale, then Lanczos finishes to exactly 8K.
   2. "De-AI" finishing: gentle S-curve, slight highlight roll-off,
-     a touch of chromatic warmth, and fine luminance film grain so surfaces
+     optional chromatic warmth (off by default: no yellow cast), and fine luminance film grain so surfaces
      don't look plastic. Every amount is a CLI flag; set to 0 to disable.
   3. Exports:
        <name>_8K_master.tif      16-bit TIFF, lossless (for print / archive)
@@ -123,7 +123,8 @@ def main() -> None:
     p.add_argument("--output", default="output")
     p.add_argument("--sharpen", type=float, default=1.0)
     p.add_argument("--contrast", type=float, default=0.06)
-    p.add_argument("--warmth", type=float, default=0.008)
+    p.add_argument("--warmth", type=float, default=0.0,
+                   help="red/blue balance shift; keep 0 (brand rule: no yellow cast)")
     p.add_argument("--grain", type=float, default=0.6)
     p.add_argument("--focus", default="0.5,0.5")
     p.add_argument("--no-tiff", action="store_true")

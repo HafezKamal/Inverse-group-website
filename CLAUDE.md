@@ -10,13 +10,13 @@ sources are in the research report delivered with this file ("مواصفات ا�
 ## ملخص سريع (لحافظ)
 
 - الريبو ده **مفيهوش كود واجهة**: هو أدوات Python للصور والفيديو. الـ design system الحقيقي (الألوان والخطوط والكروت) موجود في **Figma**، والملف ده بيربط الاتنين.
-- **الألوان المعتمدة**: خلفية `#F5F6F7`، نص أساسي `#20252A`، نص ثانوي `#59656D`. **الخطوط**: Cormorant Garamond للعناوين، وManrope للنصوص، وNoto Sans Arabic للعربي.
-- **ممنوع** الأصفر والدهبي اللي شكله AI: الإضاءة النهارية محايدة (5500K)، واللوجو ستانلس أو حجر، مش دهب.
+- **ألوان البراند** (من الموقع، اعتمدها حافظ 8 ديسمبر 2026): خلفية عاجي `#F5F1EA`، نص `#24211E`، نص ثانوي `#5D5952`، ترافرتين `#E7DDCC`، وبرونز `#9C7A4D` للخطوط الرفيعة بس. **الخطوط**: Cairo وTajawal للعربي في كل حاجة، وPlus Jakarta Sans للعناوين وInter للنصوص الإنجليزي في الشغل الجديد.
+- **ممنوع** الأصفر والدهبي اللي شكله AI في الإضاءة والخامات: الإضاءة النهارية محايدة (5500K). **اللوجو الرسمي الدهبي على أسود** بيتحط زي ما هو من الملف الأصلي، والـ AI ممنوع يرسمه.
 - **من 2 ديسمبر 2026** إنستجرام وفيسبوك بيلزموا بزرار "AI info" على **الصور** الواقعية المعمولة بالـ AI كمان، مش الفيديو بس. كلمة *Concept* على الصورة متكفيش لوحدها.
 - **فيجما على خطة Starter**: حد الـ MCP خلص النهارده (20 طلب في الشهر). أي شغل فيجما كبير محتاج خطة Professional بـ Full seat.
 - **بلاش Burj Khalifa ودبي مول** في صور إعلانية من غير إذن مكتوب من إعمار، حتى لو الصورة متولدة بالـ AI.
-- **الفيديو**: الكليبات 25fps، فالريل لازم يطلع 25fps مش 30، والصوت −14 LUFS بمرورين.
-- **الموقع ليه نظام تصميم تاني** (خطوط Cairo وTajawal وألوان ترافرتين): التعارضات والقرارات المستنية في قسم 13.
+- **الفيديو**: كل مصدر بالفريم ريت بتاعه (كليبات MAGI-2 ‏25fps، أفلام V01–V05 ‏24fps)، وممنوع نخلط 24 و25 في مونتاج واحد. الصوت −14 LUFS بمرورين.
+- **الموقع نهاري بس** (مفيش ليل ولا LED)؛ الليل والـ blue hour للسوشيال بس. تفاصيل الموقع وقرارات 8 ديسمبر في قسم 13.
 
 ---
 
@@ -28,14 +28,14 @@ sources are in the research report delivered with this file ("مواصفات ا�
 | Working branch | `claude/social-media-design-8k-qr159l` (also the default branch) |
 | Contents | `social-studio/`: a Python pipeline that turns AI renders into 8K masters, platform exports and Reels, plus a prompt library |
 | UI code | None. No React/Vue, no CSS, no bundler, no Storybook |
-| Design system source of truth | Figma (two files, section 8) |
+| Design system source of truth | Brand tokens: the website's `style.css` palette and type (decided 8 Dec 2026, section 1). Figma (two files, section 8) holds the components |
 | Brand | Inverse Group, Dubai Design & Build. Website `www.inversegroup.ae` |
 
 All visuals produced here are **AI concept visuals, not photographs of built projects**
 (section 10).
 
 **Guiding principle: native in, capped out.** Keep the source's native resolution and frame rate
-(MAGI-2 = 1080p, 25 fps), export to the tightest platform cap (Instagram stores 1080 px; Meta's
+(MAGI-2 = 1080p, 25 fps; the V01–V05 films = 3840 × 2160, 24 fps), export to the tightest platform cap (Instagram stores 1080 px; Meta's
 API caps at 1440 px stills / 1920 px video / 25 Mbps; LinkedIn 5 MB per image; Figma 4096 px),
 and keep 4K/8K for archive, print and the website only.
 
@@ -43,15 +43,19 @@ and keep 4K/8K for archive, print and the website only.
 
 ## 1. Design tokens
 
-### 1.1 Where tokens live today
+### 1.1 Brand colour tokens (decided 8 Dec 2026)
 
-There are **no token files in code**. Tokens exist only in Figma, and only in one file:
+The brand palette is the website's `style.css` palette (full light and dark sets in 13.2). The
+Figma review file `EGBrqLDVRXyCMQbszujAjA` binds three variables; they still hold the old
+cool-grey values until they are remapped (section 11, row 11):
 
-| Token (role) | Value | Figma source | Used for |
-|---|---|---|---|
-| `color.bg.board` | `#F5F6F7` | File `EGBrqLDVRXyCMQbszujAjA`, `VariableID:3:3` | Board / page background |
-| `color.text.primary` | `#20252A` | same file, `VariableID:3:5` | Card titles, headings |
-| `color.text.secondary` | `#59656D` | same file, `VariableID:3:6` | Arabic lines, captions, meta |
+| Token (role) | Brand value | Website variable | Figma variable (old value) | Used for |
+|---|---|---|---|---|
+| `color.bg.board` | `#F5F1EA` | `--ivory` | `VariableID:3:3` (`#F5F6F7`) | Board / page background |
+| `color.text.primary` | `#24211E` | `--ink` | `VariableID:3:5` (`#20252A`) | Card titles, headings |
+| `color.text.secondary` | `#5D5952` | `--grey2` | `VariableID:3:6` (`#59656D`) | Arabic lines, captions, meta |
+| `color.surface.travertine` | `#E7DDCC` | `--trav` | none | Alternating bands, caption band hairline (`--trav2` `#D8CAB2`) |
+| `color.accent.bronze` | `#9C7A4D` | `--bronze` | none | Hairlines and focus rings only; never a material in renders |
 
 - The variable **names** and collection name were not read (Figma MCP limit reached on 7 Dec 2026);
   the role names above are ours. Read them with `get_variable_defs` when the budget allows and
@@ -59,18 +63,26 @@ There are **no token files in code**. Tokens exist only in Figma, and only in on
 - The Social Kit file `EDv3coZ26H0L5QogP5QrDE` has **no local variables, text styles, paint
   styles or effect styles**: every value there is hard-coded. New work in that file must bind to
   the tokens above (copy the variables in or publish the review file as a library).
+- Never add a hex value outside 1.1 and 13.2.
 
 ### 1.2 Typography
 
+Decided 8 Dec 2026: the website's families everywhere. Arabic applies to all work, existing
+boards included; the English families apply to new work, and files delivered before 8 Dec 2026
+(the 46 portfolio images, the 6 Dec reel covers) stay as they are.
+
 | Role | Family / style | Size (on 1280-wide card / 2752-wide board) | Where |
 |---|---|---|---|
-| Display / headline | Cormorant Garamond Medium (wght 500) | 80 (board headline), 64 (section titles) | Review board, portfolio page |
-| Label / brand line | Manrope SemiBold (wght 600) | 28–30, uppercase for brand line | Card `Title`, board brand line |
-| Body | Manrope Regular (wght 400) | 22–28 | Subheading, footer |
-| Arabic | Noto Sans Arabic Regular (wght 400, wdth 100) | 26–31 | Card `Arabic` line, Arabic brief |
+| Display / headline (EN) | Plus Jakarta Sans Light (300), line-height 1.08, letter-spacing −0.025em | 80 (board headline), 64 (section titles) | Boards, portfolio pages, covers |
+| Label / brand line (EN) | Plus Jakarta Sans SemiBold (600) | 28–30, uppercase for brand line | Card `Title`, board brand line |
+| Body (EN) | Inter Light or Regular (300/400), 1.65 | 22–28 | Subheading, footer, caption lines |
+| Arabic heading | Cairo SemiBold (600), line-height 1.4 | 30–64 | Arabic titles |
+| Arabic body | Tajawal Regular (400), 1.85 | 26–31 | Card `Arabic` line, Arabic brief |
 
-Font-style strings in Figma are `"SemiBold"`, `"Regular"`, `"Medium"` (no spaces). Load every
-font with `figma.loadFontAsync` before editing text.
+No letter-spacing on Arabic. Before 8 Dec 2026 the files used Cormorant Garamond, Manrope,
+Montserrat and Noto Sans Arabic; don't add those to new work. Check the exact style strings with
+`figma.listAvailableFontsAsync()` (Inter uses `"Semi Bold"` with a space) and load every font
+with `figma.loadFontAsync` before editing text.
 
 ### 1.3 Image caption band (8K portfolio exports)
 
@@ -86,8 +98,9 @@ image (never over it, so the sign and design stay uncovered):
 | Right block | `DESIGN & BUILD · INVERSE GROUP` Montserrat 600 34 px `#1C1F22`; tagline in quotes, Cormorant 400 54 px `#696E73` |
 | Margins | 3 % of width |
 
-**Rule going forward:** align the band to the Figma tokens (`#F5F6F7` / `#20252A` / `#59656D`)
-and use **Manrope** instead of Montserrat, so Figma and exported files match. Keep the layout.
+**Rule from 8 Dec 2026 (new exports):** band `#F5F1EA` with a 2 px `#D8CAB2` hairline, project
+name in Plus Jakarta Sans Light `#24211E`, category / area / brand lines in Inter `#5D5952`, any
+Arabic line in Tajawal. Keep the layout. The 46 images already delivered keep their band.
 
 ### 1.4 Image finishing values (`social-studio/scripts/enhance_8k.py`)
 
@@ -95,7 +108,7 @@ and use **Manrope** instead of Montserrat, so Figma and exported files match. Ke
 |---|---|---|
 | `--sharpen` | 1.0 | keep |
 | `--contrast` | 0.06 | keep |
-| `--warmth` | 0.008 | **set to 0** for daylight work: it pushes red up and blue down, which is exactly the yellow "AI" cast the brand rejects (section 6.2) |
+| `--warmth` | 0 (was 0.008 until 8 Dec 2026) | keep 0: any value pushes red up and blue down, the yellow "AI" cast the brand rejects (section 6.2) |
 | `--grain` | 0.6 | keep |
 
 ### 1.5 Proposed token file (not yet in the repo)
@@ -109,29 +122,41 @@ hard-coding colours:
   "color": {
     "bg-board": {
       "$type": "color",
-      "$value": "#F5F6F7"
+      "$value": "#F5F1EA"
     },
     "text-primary": {
       "$type": "color",
-      "$value": "#20252A"
+      "$value": "#24211E"
     },
     "text-secondary": {
       "$type": "color",
-      "$value": "#59656D"
+      "$value": "#5D5952"
+    },
+    "travertine": {
+      "$type": "color",
+      "$value": "#E7DDCC"
+    },
+    "bronze": {
+      "$type": "color",
+      "$value": "#9C7A4D"
     }
   },
   "font": {
     "display": {
       "$type": "fontFamily",
-      "$value": "Cormorant Garamond"
+      "$value": "Plus Jakarta Sans"
     },
     "ui": {
       "$type": "fontFamily",
-      "$value": "Manrope"
+      "$value": "Inter"
+    },
+    "arabic-display": {
+      "$type": "fontFamily",
+      "$value": "Cairo"
     },
     "arabic": {
       "$type": "fontFamily",
-      "$value": "Noto Sans Arabic"
+      "$value": "Tajawal"
     }
   },
   "space": {
@@ -160,8 +185,8 @@ Python scripts (section 7).
 Review / Concept Card            1280 × 872
 ├── Artwork   (rounded-rectangle) 1280 × 720   image fill, set via imageHash
 └── Caption   (frame, y 736)      1280 × 136
-    ├── Title         text  ← component property  Title#3:0   (Manrope SemiBold 30, color.text.primary)
-    └── Arabic title  text  ← component property  Arabic#3:1  (Noto Sans Arabic 26, color.text.secondary)
+    ├── Title         text  ← component property  Title#3:0   (target Plus Jakarta Sans SemiBold 30; Manrope until remapped)
+    └── Arabic title  text  ← component property  Arabic#3:1  (target Tajawal Regular 26; Noto Sans Arabic until remapped)
 ```
 
 - Always place **instances**; never detach. Set text through properties:
@@ -264,22 +289,24 @@ social-studio/
 
 ## 5. Icon and logo system
 
-- There is no icon set. The only mark is the **INVERSE GROUP logo**: the `IN` monogram (a bar
-  `I` and an arched `N`) above the word `INVERSE`, with `GROUP` beneath between two rules.
-- Logo reference for image generation: Higgsfield media id
-  `6772aae1-6722-45a9-aa49-8cde688e2be2` (brushed-stainless version, no gold).
-- Allowed logo materials in renders: brushed or polished stainless steel, matte black steel,
-  carved or engraved stone, frosted glass, halo-lit stainless at night. **Never gold, brass or
-  champagne metal.**
-- Every image gets a **different sign design, a different placement and a different tagline**
-  (e.g. low travertine plinth by the path, letters on a planter wall, basalt blade by the pool,
-  rough-hewn boulder, glass panel, timber post). The sign must not block the facade or entrance.
-- Text on signs is generated by the model: zoom into every sign at full resolution and reject
-  any misspelling, extra text or wrong monogram before delivery.
-- **Pending decision (8 Dec 2026):** Hafez sent `black_logo_final_2.png` (gold monogram and
-  wordmark on a black medallion) and the V01–V05 films carry the official gold artwork. Until he
-  confirms the rule in section 13.3 #4, keep the stainless rule for AI-made signs and never
-  recolour or redraw the official artwork.
+- There is no icon set. The only mark is the **official INVERSE GROUP logo**: the `IN` monogram
+  (a crystal-cut bar `I` and an arched `n`) in gold on a black geometric medallion with a copper
+  ring, with `INVERSE GROUP` and `INTO LUXURY` beneath (`black_logo_final_2.png`, sent by Hafez on
+  8 Dec 2026). Print master: `inverse-group-245x75cm-print.pdf`; layered A4 artwork:
+  `Inverse_Group_A4_Layered.psd` (both on Drive).
+- **Decided 8 Dec 2026:** the official artwork is used exactly as supplied, gold included. Never
+  recolour, redraw, re-letter, crop into or restyle it.
+- **AI never draws the logo.** Generate the sign surface blank (plinth, wall panel, black inset,
+  glass panel) with no letters, then composite the official artwork onto it in perspective, at
+  full resolution. AI also never invents gold, brass or champagne materials elsewhere in the
+  image and never adds a yellow cast.
+- The brushed-stainless Higgsfield reference `6772aae1-6722-45a9-aa49-8cde688e2be2` and the AI-made
+  stainless signs belong to the 6 Dec 2026 batch; don't use them for new work.
+- Every image still gets a **different sign placement and a different tagline** (low travertine
+  plinth by the path, planter wall, black inset by the pool, glass panel, timber post). The sign
+  must not block the facade or entrance.
+- QC every composite at full resolution: one logo only, perspective and scale right, edges
+  clean, tagline spelled exactly as approved.
 
 ---
 
@@ -297,7 +324,7 @@ DAY:   Real architectural photography, full-frame camera, 24mm tilt-shift lens, 
 INT:   Real interior architectural photography, full-frame camera, 20mm lens, two-point perspective,
        straight verticals, balanced daylight and neutral artificial light, neutral white balance.
        No yellow, golden or orange colour cast, no gold or brass materials, no CGI look. No people.
-NIGHT: Real architectural night photography at blue hour, tripod, long exposure, deep natural blue sky,
+NIGHT (social only; never on the website): Real architectural night photography at blue hour, tripod, long exposure, deep natural blue sky,
        realistic neutral warm-white (3000K) architectural LED lighting, subtle and balanced, pool water
        lit clean turquoise-white. No yellow, orange or golden cast, no gold or brass, no blown-out glow.
 ```
@@ -308,12 +335,17 @@ NIGHT: Real architectural night photography at blue hour, tripod, long exposure,
 ### 6.2 Brand colour rules
 
 1. Neutral white balance: 5500K by day, 3000K LEDs at night. No yellow/golden/orange cast.
-2. No gold, brass or champagne finishes on signs, logos or hero details.
+2. No AI-made gold, brass or champagne finishes on signs, materials or hero details. The only
+   gold is the official logo artwork, composited as supplied (section 5).
 3. Real materials only: travertine, limestone, basalt, white plaster, oak, stainless steel, glass.
-4. **Known conflict to resolve with Hafez:** `shots.json` still asks for "golden hour" (04, 10),
-   "sunset … orange-magenta sky" (08), "brushed brass" (05), "bronze-framed glazing" and
-   "warm 2700K" (01), and `enhance_8k.py` defaults to `--warmth 0.008`. Do not reuse these as-is;
-   ask whether to swap them for neutral light.
+4. Resolved 8 Dec 2026 under decision 4 (13.3): `shots.json` no longer asks for golden hour,
+   sunset orange skies, brass, bronze or 2700K light (shots 01, 04–08, 10–12 now use neutral
+   5500K daylight, 3000K warm-white at night, stainless or blackened steel, black frames), the
+   realism suffix bans gold, brass, bronze, logos and lettering, and `--warmth` defaults to 0.
+   Shot ids stay as they were (`04-int-living-golden` keeps its name).
+5. **Website: daylight only** (decided 8 Dec 2026). Night images (L01–L10, the C10 shot in V05)
+   and any LED-lit or neon look never go on the website; social posts may keep blue hour.
+6. Bronze `#9C7A4D` is a UI colour (hairlines, focus rings), never a material in renders.
 
 ### 6.3 Platform exports ("responsive" rules)
 
@@ -349,7 +381,7 @@ SOCIAL = {
 
 | Setting | Rule |
 |---|---|
-| Frame rate | MAGI-2 clips are **25 fps** → master the Reel at **25p**. A 30p timeline duplicates 1 frame in 6 and judders on camera moves. |
+| Frame rate | Keep each source's native rate: MAGI-2 clips are **25 fps** → **25p**; the V01–V05 films are **24 fps** → **24p**. Never mix 24 and 25 in one edit. A 30p timeline duplicates frames and judders on camera moves. |
 | Clip audio | MAGI-2 generates sound by default: request clips with audio off (or strip it) before laying the music bed, and normalise the final mix, not the music stem |
 | Codec | H.264 High, yuv420p, BT.709 SDR, `+faststart`, constant frame rate (`-fps_mode cfr`), keyframe every 2 s (`-g 50` at 25p) |
 | Colour matrix | Convert RGB → YUV with `scale=…:out_color_matrix=bt709:out_range=tv` **and** tag the file BT.709. ffmpeg's default is BT.601 and untagged; phones then show greens darker, pool turquoise off by up to 13 levels and terracotta pushed toward orange |
@@ -482,7 +514,8 @@ for (const [rectId, instId] of pairs) {
 - Use instances of `Review / Concept Card` for any image review; set text via properties.
 - Bind fills to the token variables (section 1) with `setBoundVariableForPaint` (it returns a new paint:
   reassign it). No new hex values.
-- Fonts: Cormorant Garamond Medium, Manrope SemiBold/Regular, Noto Sans Arabic Regular only.
+- Fonts: Plus Jakarta Sans and Inter (English), Cairo and Tajawal (Arabic), as in 1.2. Older
+  boards keep their English fonts until someone asks to restyle them; Arabic moves to Tajawal.
 - New pages go to the right of existing content, never at (0, 0); new boards are vertical
   auto-layout, padding 64, gap 64–96.
 
@@ -493,8 +526,9 @@ for (const [rectId, instId] of pairs) {
 - Pin the model and settings on every call: stills `gpt_image_2_6` with `quality: "high"`,
   `resolution: "4k"` (best sign text) or `nano_banana_2_1` with `resolution: "4k"` (most
   photographic); video `magi_2`. Never rely on `auto`.
-- Edits of an existing render: pass the render **and** the logo reference
-  (`6772aae1-…`) as `image_references`; say what to keep, what to remove, where the new sign goes.
+- Edits of an existing render: pass the render as `image_references`; say what to keep, what to
+  remove, and where the blank sign surface goes. Never ask the model for the logo or for gold
+  lettering; composite the official artwork afterwards (section 5).
 - Batch independent prompts with `generate_image_batch` (≤ 12), keep prompts in a sandbox JSON
   and pass `{"ref": "sandbox:/home/user/…#/requests"}` to avoid retyping.
 - Typical cost seen on 6 Dec 2026: 3.25 credits per GPT Image 2.6 high 4K; the 46-image batch
@@ -552,6 +586,10 @@ Not legal advice; based on sources checked on 7 Dec 2026 *(changes often)*.
 6. **Music:** trending songs are added inside the app only; files carry the original
     `inverse_luxe` track or no music.
 
+7. **Real project media** (e.g. the Jumeirah Clinic photos and clips): publish labelled
+    `Completed project, actual photo.` only after the client's written consent, and show the
+    client's name only if they approve it.
+
 ---
 
 ## 11. Known gaps and inconsistencies (fix or confirm)
@@ -562,12 +600,14 @@ Not legal advice; based on sources checked on 7 Dec 2026 *(changes often)*.
 | 2 | ~~README says Reels are 4K 2160 × 3840~~ | **Done 8 Dec 2026:** `make_reel.py` and README now default to 1080 × 1920; 4K is an archive copy |
 | 3 | `clips_2026-12-06.json` says −14 LUFS; measured −13.6 | Acceptable (±0.5 LU). `make_reel.py` now uses two-pass linear and prints the final measurement |
 | 4 | ~~Clip Reel of 6 Dec 2026 encoded at 30 fps~~: measured on 8 Dec 2026, it was already 25p (867 frames). Its real faults: every bar rounded to 51 frames, so cuts drifted up to 92 ms behind the beat; untagged colour; 96 kHz audio | **Done 8 Dec 2026:** re-exported with `make_reel_beats.py` (cuts within 18 ms, BT.709, 48 kHz, −13.9 LUFS / −5.3 dBTP); new URLs in `clips_2026-12-06.json` → `reel.urls`, old ones in `reel.urls_superseded` |
-| 5 | `enhance_8k.py` export sizes oversized (6.3) and `--warmth` default | Apply the corrected export presets, warmth 0 |
-| 6 | `shots.json` golden/brass/sunset prompts conflict with brand colour rules | Ask Hafez; then edit |
+| 5 | `enhance_8k.py` export sizes oversized (6.3) | Apply the corrected export presets (warmth already 0 since 8 Dec 2026) |
+| 6 | ~~`shots.json` golden/brass/sunset prompts conflict with brand colour rules~~ | **Done 8 Dec 2026** (6.2 item 4) |
 | 7 | Nano Banana 2 deprecated (Oct 2026) | Use `nano_banana_2_1` for new work |
 | 8 | Social Kit file has no tokens or components | Section 2.3 |
 | 9 | Figma variable names unknown | Read with `get_variable_defs` when budget allows |
-| 10 | Repo name says "website" but holds only `social-studio/` | Keep; if website code arrives, add its own rules section |
+| 10 | ~~Repo name says "website" but holds only `social-studio/`~~ | **Decided 8 Dec 2026:** the website will live in this repo (section 13.1) |
+| 11 | Figma review variables and the Concept Card still hold the old values; the remap failed on 8 Dec 2026 because the Starter MCP limit was still reached | When the limit resets or the plan is upgraded: `VariableID:3:3` → `#F5F1EA`, `3:5` → `#24211E`, `3:6` → `#5D5952`; card `Title` → Plus Jakarta Sans SemiBold, `Arabic title` → Tajawal Regular. One `use_figma` call |
+| 12 | Caption-band and sign-composite scripts don't exist yet in the repo | Write them with the 8 Dec rules (1.3, section 5) when the caption pipeline is rebuilt (row 1) |
 
 ---
 
@@ -591,8 +631,8 @@ Date of last verification: **7 Dec 2026**.
 
 Added 8 Dec 2026 from the "Inverse Group Master Reference" PDF (6 Dec 2026, 29 pages), which
 summarises Hafez's final website document («الوثيقة المرجعية الموحدة والنهائية لمشروع موقع Inverse
-Group وInverse Home»). **That document wins any conflict on the website.** Where it conflicts with
-the social-studio rules above, nothing changes until Hafez decides (13.3).
+Group وInverse Home»). **That document wins any conflict on the website.** On 8 Dec 2026 Hafez
+approved one brand system for the website and social work; 13.3 records the decisions.
 
 ### 13.1 Status
 
@@ -600,7 +640,7 @@ the social-studio rules above, nothing changes until Hafez decides (13.3).
 |---|---|
 | Version | v5 built (private Claude artifact preview); v6 planned, phase A awaiting approval |
 | Stack | Four files, no framework, no build step: `index.html`, `style.css`, `script.js`, `README.md`, plus `img/` (WebP 800/1600), `vid/` (H.264 MP4 + WebP poster), `assets/` (logos 96/192/512, never edited) |
-| Target repo | `HafezKamal/Inverse-Group-Website`: GitHub names are case-insensitive, so this is **this repository**. Nothing is pushed; pushing, GitHub Pages and the domain each need a separate yes from Hafez. The repo is public. |
+| Target repo | `HafezKamal/Inverse-Group-Website`: GitHub names are case-insensitive, so this is **this repository**. **Decided 8 Dec 2026:** the website lives here. Proposed layout: a separate branch `site` with the four files at its root and GitHub Pages serving that branch, so `social-studio/` stays out of the published site. Nothing is pushed yet; the push, Pages and the domain each still need a separate yes. The repo is public. |
 | Live site | `inversegroup.ae` untouched; `noindex` stays until launch |
 
 ### 13.2 Website tokens (from v5 `style.css`)
@@ -626,20 +666,19 @@ Website rules: Quiet Luxury (travertine, matte finishes, warm light wood, espres
 render"; never "1999" and no unverified figures, client names or awards; header = logo + menu
 icon only; every string in English and Arabic; logos used unmodified.
 
-### 13.3 Brand decisions pending (Hafez)
+### 13.3 Brand decisions (approved by Hafez, 8 Dec 2026)
 
-| # | Topic | Social studio / Figma today | Website (final document) | Proposed rule |
-|---|---|---|---|---|
-| 1 | Arabic type | Noto Sans Arabic | Cairo + Tajawal | Cairo + Tajawal everywhere |
-| 2 | Latin type | Cormorant Garamond + Manrope (Montserrat on the 6 Dec caption bands) | Plus Jakarta Sans + Inter | Plus Jakarta Sans + Inter for new work; delivered files stay as they are |
-| 3 | Colour tokens | `#F5F6F7` / `#20252A` / `#59656D` (cool grey) | 13.2 (warm ivory, travertine, bronze) | 13.2 becomes the brand palette; remap the Figma review variables |
-| 4 | Logo | Section 5: AI-made stainless signs, never gold | Official logo unmodified; gold on black (`black_logo_final_2.png`, print file `inverse-group-245x75cm-print.pdf`); V01–V05 films carry it | Official artwork used exactly as supplied, gold included. AI never redraws the logo, never invents gold, brass or champagne materials, and never adds a yellow cast |
-| 5 | Night scenes | 10 night landscapes (L01–L10), NIGHT look block, V05 ends on a night shot (C10) | Daylight only | Website daylight only; social may keep blue hour; night images never go on the website |
-| 6 | Frame rate | MAGI-2 clips 25 fps | Video prompt 24 fps; V01–V05 masters are 3840 × 2160, 24 fps, 10 s (240 frames) | Not a conflict: keep each source's native rate and never mix 24 and 25 in one edit |
-| 7 | Bronze | "No gold, brass or champagne" (signs, materials) | `--bronze` for hairlines and focus | Bronze is a UI colour only, never a render material |
-| 8 | WhatsApp | Quotations use +971 54 232 5640 | Site uses +971 54 232 5637 | Hafez picks one number for both |
-| 9 | Real project media | None | Weakest point: no photographed completed projects | Drive folder "Jumeirah Clinic Project" holds camera clips (C1962–C2041) and photos (DSC02021–DSC02062, Dec 2025) plus render and construction subfolders: candidate "Completed project" content once the client approves |
-| 10 | Repo | Social studio on `claude/social-media-design-8k-qr159l` | Site files at the repo root, Pages from this repo | Website goes in only with Hafez's approval; agree the branch and folder first so Pages and `social-studio/` don't collide |
+| # | Decision | Now written in |
+|---|---|---|
+| 1 | Arabic type is Cairo + Tajawal everywhere | 1.2, 8.5 |
+| 2 | English type is Plus Jakarta Sans + Inter for new work; files delivered before 8 Dec stay as they are | 1.2, 1.3 |
+| 3 | The website palette is the brand palette; the Figma review variables are remapped to it | 1.1, 1.5, section 11 row 11 |
+| 4 | The official gold-on-black logo is used exactly as supplied; AI never draws it, never invents gold, brass or champagne materials and never adds a yellow cast | 5, 6.2, 9; `shots.json`, `enhance_8k.py` |
+| 5 | The website is daylight only; social may keep blue hour | 6.1, 6.2 |
+| 6 | Each video source keeps its native frame rate (MAGI-2 25 fps, V01–V05 24 fps); never mix 24 and 25 | 0, 6.4 |
+| 7 | Bronze is a UI colour only | 1.1, 6.2 |
+| 8 | Jumeirah Clinic photos and clips may go on the site as "Completed project" after the client's written consent | 10 (item 7) |
+| 9 | The website lives in this repo; the push, Pages and the domain still need a separate yes | 13.1 |
 
-When a decision is made, move its rule into the matching section above (fonts 1.2, colours 1.1,
-logo 5, looks 6.1, video 6.4) and delete the row.
+**Still open:** the WhatsApp number. Quotations use +971 54 232 5640 and the v5 site uses
++971 54 232 5637; Hafez picks one for both.
